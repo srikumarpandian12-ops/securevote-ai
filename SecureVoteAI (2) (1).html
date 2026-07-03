@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SecureVote AI+ — Election Commission of India · Tamil Nadu 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans', 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #FF9933 0%, #FF9933 2%, #fff 15%, #fff 85%, #138808 98%, #138808 100%);
+    overflow-x: hidden;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes popIn { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.45} }
+  @keyframes scanPulse { 0%{box-shadow:0 0 0 0 rgba(0,0,128,0.4)} 70%{box-shadow:0 0 0 14px rgba(0,0,128,0)} 100%{box-shadow:0 0 0 0 rgba(0,0,128,0)} }
+  @keyframes bgGlow {
+    0%,100% { opacity: 0.06; }
+    50% { opacity: 0.13; }
+  }
+
+  #bg-overlay {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background: linear-gradient(180deg, rgba(255,153,51,0.10) 0%, transparent 18%, transparent 82%, rgba(19,136,8,0.10) 100%);
+    animation: bgGlow 4s ease-in-out infinite;
+  }
+  #tn-watermark {
+    position: fixed;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(520px, 80vw);
+    height: auto;
+    opacity: 0.055;
+    pointer-events: none;
+    z-index: 0;
+    animation: emblемFade 6s ease-in-out infinite;
+  }
+  @keyframes emblемFade {
+    0%,100% { opacity: 0.045; }
+    50%      { opacity: 0.075; }
+  }
+
+  .container {
+    position: relative; z-index: 1; max-width: 680px; margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .header {
+    background: linear-gradient(135deg, #000080 0%, #1a1a6e 100%);
+    border-radius: 14px; padding: 14px 20px; margin-bottom: 18px;
+    display: flex; align-items: center; gap: 14px;
+    box-shadow: 0 4px 24px rgba(0,0,128,0.32);
+  }
+  .header-text { flex: 1; }
+  .header-title { color: #fff; font-size: 16px; font-weight: 800; letter-spacing: 0.4px; }
+  .header-sub { color: #c7d2fe; font-size: 11px; letter-spacing: 1px; margin-top: 2px; }
+  .flag-icon { font-size: 28px; }
+
+  .card {
+    background: rgba(255,255,255,0.97);
+    border-radius: 16px; padding: 24px 22px; margin-bottom: 16px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,128,0.06);
+    border: 1px solid rgba(0,0,128,0.08);
+    animation: slideUp 0.4s both;
+  }
+  .card-title {
+    font-size: 18px; font-weight: 800; color: #000080; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* BUTTONS */
+  .btn-primary {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; padding: 16px 20px; border-radius: 12px;
+    background: linear-gradient(135deg, #000080, #1a1a8e);
+    color: #fff; font-size: 16px; font-weight: 700; border: none;
+    cursor: pointer; margin-bottom: 12px; letter-spacing: 0.3px;
+    box-shadow: 0 3px 14px rgba(0,0,128,0.28);
+    transition: transform 0.13s, box-shadow 0.13s;
+    font-family: 'Noto Sans', sans-serif;
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,128,0.36); }
+  .btn-primary:active { transform: scale(0.97); }
+  .btn-green {
+    background: linear-gradient(135deg, #16a34a, #166534) !important;
+    box-shadow: 0 3px 14px rgba(22,163,74,0.3) !important;
+  }
+  .btn-outline {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 14px 20px; border-radius: 12px;
+    background: transparent; color: #000080; font-size: 15px; font-weight: 600;
+    border: 2px solid #000080; cursor: pointer; margin-bottom: 10px;
+    transition: background 0.15s;
+    font-family: 'Noto Sans', sans-serif;
+  }
+  .btn-outline:hover { background: #eff6ff; }
+
+  /* OPTION TOGGLES */
+  .option-row { display: flex; gap: 12px; margin-bottom: 12px; }
+  .option-btn {
+    flex: 1; padding: 14px 10px; border-radius: 12px; text-align: center;
+    border: 2px solid #d1d5db; background: #fff;
+    cursor: pointer; font-size: 14px; font-weight: 500; color: #374151;
+    transition: all 0.15s; user-select: none;
+  }
+  .option-btn.active {
+    border-color: #000080; background: #eff6ff;
+    font-weight: 700; color: #000080;
+  }
+
+  /* BADGES */
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .badge-green { background: #dcfce7; color: #16a34a; }
+  .badge-red { background: #fee2e2; color: #dc2626; }
+  .badge-blue { background: #dbeafe; color: #1d4ed8; }
+  .badge-yellow { background: #fef3c7; color: #92400e; }
+
+  /* STEP ROW */
+  .step-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+  .step-num {
+    width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+    background: #000080; color: #fff; display: flex; align-items: center;
+    justify-content: center; font-size: 13px; font-weight: 700;
+  }
+  .step-text { font-size: 13px; color: #374151; padding-top: 5px; }
+
+  /* CANDIDATE CARD */
+  .candidate-card {
+    border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 14px 16px;
+    margin-bottom: 10px; background: #fff; cursor: pointer;
+    display: flex; align-items: center; gap: 14px;
+    transition: all 0.15s;
+  }
+  .candidate-card:hover { border-color: #000080; background: #f8faff; }
+  .candidate-card.selected {
+    border: 2.5px solid #000080; background: #eff6ff;
+    box-shadow: 0 0 0 3px rgba(0,0,128,0.1);
+  }
+  .cand-symbol {
+    width: 44px; height: 44px; border-radius: 10px; background: #f3f4f6;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0;
+  }
+  .cand-info { flex: 1; }
+  .cand-name { font-size: 15px; font-weight: 700; color: #111827; }
+  .cand-party { font-size: 12px; color: #6b7280; }
+  .cand-num-wrap { text-align: right; }
+  .cand-num-label { font-size: 12px; color: #9ca3af; }
+  .cand-num { font-size: 20px; font-weight: 800; color: #000080; }
+
+  /* INFO ROW */
+  .info-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+  .info-label { color: #6b7280; font-weight: 500; }
+  .info-val { color: #111827; font-weight: 700; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: #e5e7eb; margin: 16px 0; }
+
+  /* OTP */
+  .otp-row { display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; }
+  .otp-box {
+    width: 44px; height: 52px; border-radius: 10px; font-size: 22px;
+    font-weight: 700; text-align: center; border: 2px solid #000080;
+    outline: none; color: #000080; font-family: 'Noto Sans', sans-serif;
+    transition: border-color 0.15s;
+  }
+  .otp-box:focus { border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79,70,229,0.15); }
+
+  /* FINGERPRINT */
+  .fp-wrap {
+    display: inline-block; border-radius: 16px; padding: 20px 30px;
+    margin-bottom: 16px; border: 2px dashed #000080;
+    cursor: pointer; transition: all 0.2s;
+    background: #f3f4f6;
+  }
+  .fp-wrap.scanning { background: #dbeafe; animation: scanPulse 1.2s infinite; }
+  .fp-wrap.success { background: #dcfce7; border-color: #16a34a; cursor: default; }
+  .fp-wrap.fail { background: #fee2e2; border-color: #dc2626; }
+  .fp-label { font-size: 12px; color: #6b7280; margin-top: 6px; text-align: center; letter-spacing: 0.5px; }
+
+  /* PROGRESS BAR */
+  .progress-bar { height: 6px; border-radius: 3px; background: #e5e7eb; overflow: hidden; margin-top: 8px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #000080, #4f46e5); border-radius: 3px; transition: width 0.1s linear; }
+
+  /* RECEIPT BOX */
+  .receipt-box {
+    background: linear-gradient(135deg, #000080 0%, #1a1a8e 100%);
+    border-radius: 14px; padding: 20px 22px; color: #fff; text-align: center;
+  }
+  .receipt-id { font-size: 22px; font-weight: 800; letter-spacing: 3px; font-family: monospace; }
+
+  /* SUCCESS ICON */
+  .success-icon {
+    width: 72px; height: 72px; border-radius: 50%; background: #dcfce7;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; margin: 0 auto 16px;
+    animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  /* LOG PANEL */
+  .log-panel {
+    background: #f8fafc; border-radius: 10px; padding: 10px 14px;
+    max-height: 130px; overflow-y: auto; font-size: 11px; font-family: monospace;
+    border: 1px solid #e2e8f0; margin-top: 10px;
+  }
+  .log-line { margin-bottom: 2px; color: #374151; }
+
+  /* INFO BOXES */
+  .info-box { border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px; }
+  .info-box-blue { background: #eff6ff; color: #1d4ed8; border-left: 3px solid #000080; }
+  .info-box-yellow { background: #fef3c7; color: #92400e; }
+  .info-box-green { background: #dcfce7; color: #166534; }
+  .info-box-teal { background: #f0fdf4; color: #166534; }
+
+  /* VOTER CARD */
+  .voter-card { background: #f8fafc; border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
+  .voter-avatar {
+    width: 56px; height: 56px; border-radius: 50%; background: #dbeafe;
+    display: flex; align-items: center; justify-content: center; font-size: 30px;
+  }
+
+  /* CASTING */
+  .casting-wrap {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 100vh;
+  }
+  .spin-icon { animation: spin 1s linear infinite; display: inline-block; font-size: 56px; margin-bottom: 16px; }
+  .pulse-text { animation: pulse 1.5s infinite; font-size: 13px; color: #374151; margin-bottom: 6px; }
+
+  /* WELCOME ICONS */
+  .welcome-features { display: flex; justify-content: center; gap: 24px; margin-bottom: 22px; flex-wrap: wrap; }
+  .feature-item { text-align: center; }
+  .feature-icon { font-size: 22px; }
+  .feature-label { font-size: 11px; color: #374151; font-weight: 600; margin-top: 2px; }
+
+  /* CONFIRM CANDIDATE BOX */
+  .confirm-cand-box {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border-radius: 14px; padding: 20px 18px; margin-bottom: 18px;
+    border: 2px solid #000080;
+  }
+
+  /* FACE */
+  .face-oval {
+    width: 120px; height: 150px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    border: 3px dashed #000080; margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 50px; background: #f8fafc;
+  }
+
+  /* HIDDEN */
+  .hidden { display: none !important; }
+
+  /* Chakra SVG spin */
+  .chakra-spin { animation: spin 8s linear infinite; display: inline-block; }
+
+  @media (max-width: 480px) {
+    .header-title { font-size: 13px; }
+    .card { padding: 18px 14px; }
+    .option-btn { font-size: 12px; padding: 12px 6px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="bg-overlay"></div>
+<!-- Tamil Nadu State Emblem Watermark: Gopuram + Lion Capital + Flags + Tamil Inscriptions -->
+<svg id="tn-watermark" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- ── OUTER CIRCULAR SEAL RIM ── -->
+  <circle cx="200" cy="270" r="190" fill="none" stroke="#000080" stroke-width="5"/>
+  <circle cx="200" cy="270" r="182" fill="none" stroke="#000080" stroke-width="1.5"/>
+
+  <!-- ── TAMIL TEXT TOP: தமிழ்நாடு அரசு ── -->
+  <path id="topArc" d="M 40,270 A 160,160 0 0,1 360,270" fill="none"/>
+  <text font-size="18" font-weight="800" fill="#000080" font-family="Noto Sans,serif" letter-spacing="2">
+    <textPath href="#topArc" startOffset="12%">தமிழ்நாடு அரசு</textPath>
+  </text>
+
+  <!-- ── TAMIL TEXT BOTTOM: வாய்மையே வெல்லும் ── -->
+  <path id="botArc" d="M 45,280 A 155,155 0 0,0 355,280" fill="none"/>
+  <text font-size="16" font-weight="700" fill="#000080" font-family="Noto Sans,serif" letter-spacing="1.5">
+    <textPath href="#botArc" startOffset="10%">வாய்மையே வெல்லும்</textPath>
+  </text>
+
+  <!-- ══════════════ GOPURAM (Temple Tower) ══════════════ -->
+  <!-- Main tower shaft -->
+  <rect x="168" y="52" width="64" height="160" rx="4" fill="#000080"/>
+  <!-- Tower tiers (each tier narrows) -->
+  <rect x="155" y="48" width="90" height="18" rx="3" fill="#000080"/>
+  <rect x="160" y="33" width="80" height="16" rx="3" fill="#000080"/>
+  <rect x="167" y="20" width="66" height="14" rx="3" fill="#000080"/>
+  <rect x="173" y="9"  width="54" height="12" rx="3" fill="#000080"/>
+  <rect x="179" y="1"  width="42" height="10" rx="2" fill="#000080"/>
+  <!-- Finial (kalasha) -->
+  <ellipse cx="200" cy="0"  rx="10" ry="6"  fill="#000080"/>
+  <line x1="200" y1="-6" x2="200" y2="-14" stroke="#000080" stroke-width="3"/>
+  <circle cx="200" cy="-16" r="5" fill="#000080"/>
+
+  <!-- Tower decorative notches (horizontal lines) -->
+  <line x1="168" y1="70"  x2="232" y2="70"  stroke="#fff" stroke-width="1.5" opacity="0.6"/>
+  <line x1="168" y1="90"  x2="232" y2="90"  stroke="#fff" stroke-width="1.5" opacity="0.6"/>
+  <line x1="168" y1="110" x2="232" y2="110" stroke="#fff" stroke-width="1.5" opacity="0.6"/>
+  <line x1="168" y1="130" x2="232" y2="130" stroke="#fff" stroke-width="1.5" opacity="0.6"/>
+  <line x1="168" y1="150" x2="232" y2="150" stroke="#fff" stroke-width="1.5" opacity="0.6"/>
+  <line x1="168" y1="170" x2="232" y2="170" stroke="#fff" stroke-width="1.5" opacity="0.6"/>
+  <!-- Tower base plinth -->
+  <rect x="148" y="210" width="104" height="10" rx="2" fill="#000080"/>
+  <rect x="140" y="218" width="120" height="8"  rx="2" fill="#000080"/>
+
+  <!-- ══════════════ LION CAPITAL OF ASHOKA ══════════════ -->
+  <!-- Abacus (circular base) -->
+  <ellipse cx="200" cy="260" rx="54" ry="12" fill="#000080"/>
+  <!-- Dharma wheel on abacus -->
+  <circle cx="200" cy="260" r="9"  fill="none" stroke="#fff" stroke-width="2"/>
+  <circle cx="200" cy="260" r="3"  fill="#fff"/>
+  <line x1="200" y1="251" x2="200" y2="269" stroke="#fff" stroke-width="1.5"/>
+  <line x1="191" y1="260" x2="209" y2="260" stroke="#fff" stroke-width="1.5"/>
+  <line x1="193.5" y1="253.5" x2="206.5" y2="266.5" stroke="#fff" stroke-width="1"/>
+  <line x1="206.5" y1="253.5" x2="193.5" y2="266.5" stroke="#fff" stroke-width="1"/>
+  <!-- Animals on abacus (elephant, bull, horse silhouettes) -->
+  <!-- Elephant left -->
+  <ellipse cx="162" cy="260" rx="10" ry="7" fill="#fff" opacity="0.8"/>
+  <rect x="159" y="265" width="6" height="6" rx="1" fill="#fff" opacity="0.8"/>
+  <path d="M158,260 Q154,256 155,252" stroke="#fff" stroke-width="2" fill="none" opacity="0.8"/>
+  <!-- Bull center-left -->
+  <ellipse cx="182" cy="260" rx="7" ry="5" fill="#fff" opacity="0.8"/>
+  <!-- Horse center-right -->
+  <ellipse cx="218" cy="260" rx="7" ry="5" fill="#fff" opacity="0.8"/>
+  <!-- Lion right -->
+  <ellipse cx="238" cy="260" rx="10" ry="7" fill="#fff" opacity="0.8"/>
+  <circle cx="244" cy="256" r="5" fill="#fff" opacity="0.8"/>
+
+  <!-- Column shaft -->
+  <rect x="194" y="226" width="12" height="34" fill="#000080"/>
+
+  <!-- Three Lions (front-facing group) -->
+  <!-- Left lion body -->
+  <ellipse cx="183" cy="228" rx="14" ry="10" fill="#000080"/>
+  <circle  cx="176" cy="220" r="9"          fill="#000080"/>
+  <!-- Left lion mane ring -->
+  <circle  cx="176" cy="220" r="12" fill="none" stroke="#000080" stroke-width="4"/>
+  <!-- Left lion legs -->
+  <rect x="174" y="236" width="5" height="10" rx="2" fill="#000080"/>
+  <rect x="181" y="236" width="5" height="10" rx="2" fill="#000080"/>
+
+  <!-- Center lion body -->
+  <ellipse cx="200" cy="224" rx="15" ry="11" fill="#000080"/>
+  <circle  cx="200" cy="215" r="10"          fill="#000080"/>
+  <circle  cx="200" cy="215" r="13" fill="none" stroke="#000080" stroke-width="5"/>
+  <rect x="196" y="233" width="5" height="11" rx="2" fill="#000080"/>
+  <rect x="203" y="233" width="5" height="11" rx="2" fill="#000080"/>
+
+  <!-- Right lion body -->
+  <ellipse cx="217" cy="228" rx="14" ry="10" fill="#000080"/>
+  <circle  cx="224" cy="220" r="9"           fill="#000080"/>
+  <circle  cx="224" cy="220" r="12" fill="none" stroke="#000080" stroke-width="4"/>
+  <rect x="220" y="236" width="5" height="10" rx="2" fill="#000080"/>
+  <rect x="227" y="236" width="5" height="10" rx="2" fill="#000080"/>
+
+  <!-- ══════════════ INDIAN FLAGS (left & right) ══════════════ -->
+  <!-- LEFT FLAG -->
+  <!-- Flagpole -->
+  <line x1="96" y1="100" x2="96" y2="310" stroke="#000080" stroke-width="3"/>
+  <!-- Flag body (saffron stripe) -->
+  <rect x="96" y="100" width="52" height="14" rx="1" fill="#FF9933"/>
+  <!-- Flag body (white stripe) -->
+  <rect x="96" y="114" width="52" height="14" fill="#fff" stroke="#ccc" stroke-width="0.5"/>
+  <!-- Mini chakra on white stripe -->
+  <circle cx="122" cy="121" r="5" fill="none" stroke="#000080" stroke-width="1.5"/>
+  <circle cx="122" cy="121" r="1.5" fill="#000080"/>
+  <line x1="122" y1="116" x2="122" y2="126" stroke="#000080" stroke-width="0.8"/>
+  <line x1="117" y1="121" x2="127" y2="121" stroke="#000080" stroke-width="0.8"/>
+  <line x1="118.5" y1="117.5" x2="125.5" y2="124.5" stroke="#000080" stroke-width="0.6"/>
+  <line x1="125.5" y1="117.5" x2="118.5" y2="124.5" stroke="#000080" stroke-width="0.6"/>
+  <!-- Flag body (green stripe) -->
+  <rect x="96" y="128" width="52" height="14" rx="1" fill="#138808"/>
+
+  <!-- RIGHT FLAG -->
+  <!-- Flagpole -->
+  <line x1="304" y1="100" x2="304" y2="310" stroke="#000080" stroke-width="3"/>
+  <!-- Saffron -->
+  <rect x="252" y="100" width="52" height="14" rx="1" fill="#FF9933"/>
+  <!-- White -->
+  <rect x="252" y="114" width="52" height="14" fill="#fff" stroke="#ccc" stroke-width="0.5"/>
+  <!-- Mini chakra -->
+  <circle cx="278" cy="121" r="5" fill="none" stroke="#000080" stroke-width="1.5"/>
+  <circle cx="278" cy="121" r="1.5" fill="#000080"/>
+  <line x1="278" y1="116" x2="278" y2="126" stroke="#000080" stroke-width="0.8"/>
+  <line x1="273" y1="121" x2="283" y2="121" stroke="#000080" stroke-width="0.8"/>
+  <line x1="274.5" y1="117.5" x2="281.5" y2="124.5" stroke="#000080" stroke-width="0.6"/>
+  <line x1="281.5" y1="117.5" x2="274.5" y2="124.5" stroke="#000080" stroke-width="0.6"/>
+  <!-- Green -->
+  <rect x="252" y="128" width="52" height="14" rx="1" fill="#138808"/>
+
+  <!-- ══════════════ DECORATIVE LOTUS BASE ══════════════ -->
+  <ellipse cx="200" cy="310" rx="70" ry="12" fill="#000080" opacity="0.7"/>
+  <!-- Lotus petals -->
+  <path d="M140,310 Q155,290 170,310 Q155,306 140,310Z" fill="#000080"/>
+  <path d="M160,308 Q173,285 185,308 Q173,304 160,308Z" fill="#000080"/>
+  <path d="M180,306 Q193,282 205,306 Q193,302 180,306Z" fill="#000080"/>
+  <path d="M200,306 Q213,282 220,306 Q213,302 200,306Z" fill="#000080"/>
+  <path d="M215,308 Q228,285 240,308 Q228,304 215,308Z" fill="#000080"/>
+  <path d="M230,310 Q245,290 260,310 Q245,306 230,310Z" fill="#000080"/>
+
+  <!-- ══════════════ SATYAMEVA JAYATE style bottom flourish ══════════════ -->
+  <line x1="110" y1="440" x2="290" y2="440" stroke="#000080" stroke-width="2"/>
+  <text x="200" y="460" text-anchor="middle" font-size="13" font-weight="700" fill="#000080" font-family="Noto Sans,serif" letter-spacing="2">GOVERNMENT OF TAMIL NADU</text>
+  <line x1="110" y1="470" x2="290" y2="470" stroke="#000080" stroke-width="1"/>
+</svg>
+
+<!-- ===================== PHASE: WELCOME ===================== -->
+<div id="phase-welcome" class="container">
+  <div class="header">
+    <div class="chakra-spin" id="chakra-welcome"></div>
+    <div class="header-text">
+      <div class="header-title">ELECTION COMMISSION OF INDIA</div>
+      <div class="header-sub">TAMILNADU STATE · SECUREVOTE AI+ PORTAL</div>
+    </div>
+    <div class="flag-icon">🇮🇳</div>
+  </div>
+  <div class="card" style="text-align:center">
+    <div style="font-size:56px;margin-bottom:8px">🗳️</div>
+    <div style="font-size:22px;font-weight:800;color:#000080;margin-bottom:6px">SecureVote AI+</div>
+    <div style="font-size:13px;color:#6b7280;margin-bottom:4px">Intelligent · Inclusive · Fraud-Resistant</div>
+    <div style="font-size:12px;color:#9ca3af;margin-bottom:20px">General Election 2026 — Tamil Nadu Legislative Assembly</div>
+    <div class="welcome-features">
+      <div class="feature-item"><div class="feature-icon">🔒</div><div class="feature-label">Secure</div></div>
+      <div class="feature-item"><div class="feature-icon">👁️</div><div class="feature-label">Transparent</div></div>
+      <div class="feature-item"><div class="feature-icon">♿</div><div class="feature-label">Accessible</div></div>
+      <div class="feature-item"><div class="feature-icon">🤖</div><div class="feature-label">AI-Powered</div></div>
+    </div>
+    <button class="btn-primary" onclick="goPhase('onboard')">🚀 Start Voting Process</button>
+    <div style="font-size:11px;color:#9ca3af;margin-top:8px">Secured by AI Fraud Detection · End-to-End Encrypted</div>
+  </div>
+  <div class="card" style="padding:14px 18px">
+    <div style="font-size:13px;font-weight:700;color:#374151;margin-bottom:10px">📋 HOW THIS WORKS</div>
+    <div class="step-row"><div class="step-num">1</div><div class="step-text">Verify identity via fingerprint or OTP</div></div>
+    <div class="step-row"><div class="step-num">2</div><div class="step-text">Review your voter details</div></div>
+    <div class="step-row"><div class="step-num">3</div><div class="step-text">Choose your candidate</div></div>
+    <div class="step-row"><div class="step-num">4</div><div class="step-text">Confirm & cast your encrypted vote</div></div>
+    <div class="step-row"><div class="step-num">5</div><div class="step-text">Receive anonymous receipt ID</div></div>
+  </div>
+</div>
+
+<!-- ===================== PHASE: ONBOARD ===================== -->
+<div id="phase-onboard" class="container hidden">
+  <div class="header">
+    <div class="chakra-spin" id="chakra-onboard"></div>
+    <div class="header-text">
+      <div class="header-title">ELECTION COMMISSION OF INDIA</div>
+      <div class="header-sub">VOTER ONBOARDING · SECUREVOTE AI+</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">👋 Welcome! Let's Personalize Your Experience</div>
+    <div style="font-size:14px;font-weight:600;color:#374151;margin-bottom:10px">Are you a first-time voter?</div>
+    <div class="option-row">
+      <div class="option-btn" id="ob-first-yes" onclick="setProfile('firstTime', true, this, 'ob-first')">🌟 Yes, first time!</div>
+      <div class="option-btn" id="ob-first-no" onclick="setProfile('firstTime', false, this, 'ob-first')">✅ No, voted before</div>
+    </div>
+    <div class="divider"></div>
+    <div style="font-size:14px;font-weight:600;color:#374151;margin-bottom:10px">Choose your mode:</div>
+    <div class="option-row">
+      <div class="option-btn" id="ob-mode-exp" onclick="setProfile('mode','explanation',this,'ob-mode')">📖 Explanation Mode</div>
+      <div class="option-btn" id="ob-mode-sim" onclick="setProfile('mode','simulation',this,'ob-mode')">🎮 Simulation Mode</div>
+    </div>
+    <div class="divider"></div>
+    <div style="font-size:14px;font-weight:600;color:#374151;margin-bottom:10px">Preferred interface:</div>
+    <div class="option-row">
+      <div class="option-btn" id="ob-style-simple" onclick="setProfile('style','simple',this,'ob-style')">👴 Simple (Elder-Friendly)</div>
+      <div class="option-btn" id="ob-style-normal" onclick="setProfile('style','normal',this,'ob-style')">🧑 Normal</div>
+    </div>
+    <button class="btn-primary hidden" id="ob-confirm-btn" onclick="startAuth()">✅ Confirm & Proceed to Verification</button>
+    <div id="ob-first-msg" class="info-box info-box-yellow hidden">
+      💛 Welcome, first-time voter! We'll guide you through every step slowly and clearly. You're doing something important today!
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PHASE: AUTH ===================== -->
+<div id="phase-auth" class="container hidden">
+  <div class="header">
+    <div class="chakra-spin" id="chakra-auth"></div>
+    <div class="header-text">
+      <div class="header-title">IDENTITY VERIFICATION</div>
+      <div class="header-sub">STEP 1 OF 4 · BIOMETRIC AUTHENTICATION</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">🔐 Verify Your Identity</div>
+    <div id="auth-exp-box" class="info-box info-box-blue hidden">
+      <strong>Why verification?</strong> This ensures only you can cast your vote. It prevents fraud and duplicate voting. Your biometric data is never stored — only matched against the Election Commission database.
+    </div>
+
+    <!-- METHOD TABS -->
+    <div class="option-row" style="margin-bottom:18px">
+      <div class="option-btn active" id="tab-fp" onclick="switchAuth('fingerprint')">🖐️ Fingerprint</div>
+      <div class="option-btn" id="tab-otp" onclick="switchAuth('otp')">📱 OTP</div>
+      <div class="option-btn" id="tab-face" onclick="switchAuth('face')">😊 Face ID</div>
+    </div>
+
+    <!-- FINGERPRINT PANEL -->
+    <div id="auth-fp-panel" style="text-align:center">
+      <div style="font-size:14px;color:#374151;margin-bottom:16px">Place your <strong>right thumb</strong> on the fingerprint scanner below:</div>
+      <div id="fp-wrap" class="fp-wrap" onclick="scanFingerprint()">
+        <svg id="fp-svg" width="90" height="90" viewBox="0 0 100 100">
+          <path id="fp-arc1" d="M 32,50 A 18,18 0 0,1 68,50" fill="none" stroke="#6b7280" stroke-width="3" stroke-linecap="round"/>
+          <path id="fp-arc2" d="M 24,50 A 26,26 0 0,1 76,50" fill="none" stroke="#6b7280" stroke-width="3" stroke-linecap="round"/>
+          <path id="fp-arc3" d="M 16,50 A 34,34 0 0,1 84,50" fill="none" stroke="#6b7280" stroke-width="3" stroke-linecap="round"/>
+          <path id="fp-arc4" d="M 8,50 A 42,42 0 0,1 92,50" fill="none" stroke="#6b7280" stroke-width="3" stroke-linecap="round"/>
+          <path id="fp-arc5" d="M 0,50 A 50,50 0 0,1 100,50" fill="none" stroke="#6b7280" stroke-width="3" stroke-linecap="round"/>
+          <path id="fp-arc6" d="M -8,50 A 58,58 0 0,1 108,50" fill="none" stroke="#6b7280" stroke-width="3" stroke-linecap="round"/>
+          <path id="fp-arc7" d="M -16,50 A 66,66 0 0,1 116,50" fill="none" stroke="#6b7280" stroke-width="3" stroke-linecap="round"/>
+          <text id="fp-status-text" x="50" y="85" text-anchor="middle" font-size="18" fill="transparent"></text>
+        </svg>
+        <div id="fp-label" class="fp-label">TAP TO SCAN</div>
+      </div>
+      <div id="fp-progress-wrap" class="progress-bar hidden" style="max-width:200px;margin:0 auto 12px">
+        <div id="fp-progress" class="progress-fill" style="width:0%"></div>
+      </div>
+      <div id="fp-fail-msg" class="hidden" style="margin-top:12px">
+        <div class="badge badge-red" style="margin-bottom:12px">❌ Fingerprint not recognized</div>
+        <button class="btn-primary" onclick="scanFingerprint()">🔄 Retry Fingerprint</button>
+        <button class="btn-outline" onclick="switchAuth('otp')">📱 Use OTP Instead</button>
+      </div>
+      <button id="fp-scan-btn" class="btn-primary" onclick="scanFingerprint()">🖐️ Start Fingerprint Scan</button>
+    </div>
+
+    <!-- OTP PANEL -->
+    <div id="auth-otp-panel" class="hidden">
+      <div style="font-size:14px;color:#374151;margin-bottom:12px">OTP will be sent to your registered mobile number ending in <strong>***7842</strong></div>
+      <div id="otp-send-wrap">
+        <button class="btn-primary" onclick="sendOTP()">📲 Send OTP Now</button>
+      </div>
+      <div id="otp-entry-wrap" class="hidden">
+        <div style="font-size:13px;color:#16a34a;font-weight:600;margin-bottom:8px">✅ OTP sent! <span id="otp-countdown"></span></div>
+        <div style="font-size:12px;color:#6b7280;margin-bottom:10px">Use <strong>123456</strong> for demo</div>
+        <div class="otp-row">
+          <input class="otp-box" id="otp0" maxlength="1" oninput="otpInput(0)" onkeydown="otpKey(event,0)"/>
+          <input class="otp-box" id="otp1" maxlength="1" oninput="otpInput(1)" onkeydown="otpKey(event,1)"/>
+          <input class="otp-box" id="otp2" maxlength="1" oninput="otpInput(2)" onkeydown="otpKey(event,2)"/>
+          <input class="otp-box" id="otp3" maxlength="1" oninput="otpInput(3)" onkeydown="otpKey(event,3)"/>
+          <input class="otp-box" id="otp4" maxlength="1" oninput="otpInput(4)" onkeydown="otpKey(event,4)"/>
+          <input class="otp-box" id="otp5" maxlength="1" oninput="otpInput(5)" onkeydown="otpKey(event,5)"/>
+        </div>
+        <button class="btn-primary" onclick="verifyOTP()">✅ Verify OTP</button>
+      </div>
+    </div>
+
+    <!-- FACE PANEL -->
+    <div id="auth-face-panel" class="hidden" style="text-align:center">
+      <div style="font-size:14px;color:#374151;margin-bottom:16px">Look directly at the camera. Keep your face centered in the oval.</div>
+      <div class="face-oval">😐</div>
+      <button class="btn-primary" onclick="scanFace()">📸 Scan My Face</button>
+    </div>
+  </div>
+
+  <div id="auth-log-card" class="card hidden" style="padding:14px 18px">
+    <div style="font-size:12px;font-weight:700;color:#374151;margin-bottom:6px">🔍 AUDIT LOG</div>
+    <div class="log-panel" id="auth-log"></div>
+  </div>
+</div>
+
+<!-- ===================== PHASE: VERIFY ===================== -->
+<div id="phase-verify" class="container hidden">
+  <div class="header">
+    <div class="chakra-spin" id="chakra-verify"></div>
+    <div class="header-text">
+      <div class="header-title">VOTER DETAILS CONFIRMED</div>
+      <div class="header-sub">STEP 2 OF 4 · IDENTITY VERIFIED</div>
+    </div>
+  </div>
+  <div class="card" style="text-align:center">
+    <div class="success-icon">✅</div>
+    <div style="font-size:18px;font-weight:800;color:#16a34a">Identity Verified Successfully!</div>
+    <div style="font-size:13px;color:#6b7280;margin-top:4px;margin-bottom:18px">No duplicate vote detected. You are eligible to vote.</div>
+
+    <div class="voter-card" style="text-align:left">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+        <div class="voter-avatar">👤</div>
+        <div>
+          <div style="font-size:18px;font-weight:800;color:#111827">Muthu Selvan K.</div>
+          <span class="badge badge-blue" style="margin-top:4px">✅ Verified Voter</span>
+        </div>
+      </div>
+      <div class="info-row"><span class="info-label">Voter ID</span><span class="info-val">TN/CHN/042/0087423</span></div>
+      <div class="info-row"><span class="info-label">Constituency</span><span class="info-val">Chennai Central – Ward 12</span></div>
+      <div class="info-row"><span class="info-label">Date of Birth</span><span class="info-val">14-Aug-1985</span></div>
+      <div class="info-row"><span class="info-label">Voting Status</span><span class="info-val">🟢 Not yet voted</span></div>
+    </div>
+
+    <div class="info-box info-box-green" style="text-align:left">
+      🔒 <strong>Privacy Notice:</strong> Your vote is completely anonymous. No one can trace your vote to your identity. This is guaranteed by law.
+    </div>
+    <div id="verify-exp-box" class="info-box info-box-blue hidden" style="text-align:left">
+      ℹ️ <strong>Duplicate Check:</strong> Our AI system has verified that your Voter ID has not been used in this election. This prevents anyone from voting twice.
+    </div>
+    <button class="btn-primary" onclick="goPhase('candidates');addLog('🗳️ Voter cleared – proceeding to ballot')">🗳️ Proceed to Vote →</button>
+  </div>
+</div>
+
+<!-- ===================== PHASE: CANDIDATES ===================== -->
+<div id="phase-candidates" class="container hidden">
+  <div class="header">
+    <div class="chakra-spin" id="chakra-candidates"></div>
+    <div class="header-text">
+      <div class="header-title">BALLOT — CAST YOUR VOTE</div>
+      <div class="header-sub">STEP 3 OF 4 · CHENNAI CENTRAL – WARD 12</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">🗳️ Select Your Candidate</div>
+    <div style="font-size:13px;color:#6b7280;margin-bottom:16px">Tap a candidate to select. You can only choose one.</div>
+    <div id="cand-exp-box" class="info-box info-box-blue hidden">
+      ℹ️ All candidates are listed alphabetically. NOTA (None of the Above) is always available. No party or candidate is promoted — this system is completely neutral.
+    </div>
+    <div id="candidates-list"></div>
+    <button class="btn-primary hidden" id="cand-confirm-btn" onclick="confirmCandidate()">✅ Confirm Selection →</button>
+  </div>
+</div>
+
+<!-- ===================== PHASE: CONFIRM ===================== -->
+<div id="phase-confirm" class="container hidden">
+  <div class="header">
+    <div class="chakra-spin" id="chakra-confirm"></div>
+    <div class="header-text">
+      <div class="header-title">CONFIRM YOUR VOTE</div>
+      <div class="header-sub">STEP 4 OF 4 · FINAL REVIEW</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">⚠️ Please Review Carefully</div>
+    <div style="font-size:14px;color:#374151;margin-bottom:18px">
+      Once you press <strong>Cast Vote</strong>, your vote is <strong>permanent and cannot be changed</strong>. Please review your selection below.
+    </div>
+    <div class="confirm-cand-box">
+      <div style="font-size:12px;color:#6b7280;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px">Your Selected Candidate</div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <div id="confirm-symbol" style="font-size:44px"></div>
+        <div>
+          <div id="confirm-name" style="font-size:20px;font-weight:800;color:#000080"></div>
+          <div id="confirm-party" style="font-size:13px;color:#374151"></div>
+          <div id="confirm-number" style="font-size:12px;color:#6b7280;margin-top:2px"></div>
+        </div>
+      </div>
+    </div>
+    <div class="info-box info-box-yellow">
+      ⚠️ <strong>This action is irreversible.</strong> Your vote will be encrypted and locked. No one, including election officials, can trace your vote.
+    </div>
+    <button class="btn-primary btn-green" onclick="castVote()">🗳️ CAST MY VOTE — FINAL</button>
+    <button class="btn-outline" onclick="goPhase('candidates')">← Go Back & Change Selection</button>
+  </div>
+</div>
+
+<!-- ===================== PHASE: CASTING ===================== -->
+<div id="phase-casting" class="container hidden">
+  <div class="casting-wrap">
+    <div class="card" style="text-align:center;max-width:400px;width:100%">
+      <div class="spin-icon">🔐</div>
+      <div style="font-size:18px;font-weight:800;color:#000080;margin-bottom:8px">Securing Your Vote</div>
+      <div style="font-size:13px;color:#6b7280;margin-bottom:20px">Please wait. Do not close this window.</div>
+      <div id="casting-log"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PHASE: RECEIPT ===================== -->
+<div id="phase-receipt" class="container hidden">
+  <div class="header">
+    <div class="chakra-spin" id="chakra-receipt"></div>
+    <div class="header-text">
+      <div class="header-title">VOTE CAST SUCCESSFULLY</div>
+      <div class="header-sub">ELECTION COMMISSION OF INDIA · 2026</div>
+    </div>
+  </div>
+  <div class="card" style="text-align:center">
+    <div class="success-icon" style="width:80px;height:80px;font-size:42px">✅</div>
+    <div style="font-size:22px;font-weight:800;color:#16a34a;margin-bottom:6px">Your Vote Has Been Cast!</div>
+    <div style="font-size:14px;color:#374151;margin-bottom:20px">
+      Thank you, <strong>Muthu Selvan K.</strong> Your vote has been securely recorded and permanently locked.
+    </div>
+    <div class="receipt-box">
+      <div style="font-size:11px;letter-spacing:2px;margin-bottom:6px;opacity:0.8">OFFICIAL RECEIPT</div>
+      <div style="font-size:12px;opacity:0.7;margin-bottom:4px">Anonymous Vote Receipt ID</div>
+      <div class="receipt-id" id="receipt-id-text">—</div>
+      <div style="font-size:11px;opacity:0.7;margin-top:8px">Keep this ID for your records. It does not reveal how you voted.</div>
+    </div>
+    <div style="margin:18px 0;text-align:left">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px;color:#374151"><span class="badge badge-green">✅</span> Vote encrypted & locked</div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px;color:#374151"><span class="badge badge-blue">🔒</span> Duplicate protection activated</div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px;color:#374151"><span class="badge badge-blue">🔍</span> Added to audit log (anonymous)</div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px;color:#374151"><span class="badge badge-green">📊</span> Counted in official tally</div>
+    </div>
+    <div class="info-box info-box-teal" style="text-align:left">
+      🇮🇳 <strong>You have fulfilled your democratic duty.</strong> Every vote counts in building a better Tamil Nadu and India. Your voice matters!
+    </div>
+    <div class="log-panel" id="receipt-log"></div>
+    <button class="btn-outline" style="margin-top:16px" onclick="resetAll()">🏠 Return to Home</button>
+  </div>
+</div>
+
+<!-- ===================== CHAKRA SVGs ===================== -->
+<script>
+  // Draw Chakra into each placeholder
+  function drawChakra(id, size) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("width", size); svg.setAttribute("height", size);
+    svg.setAttribute("viewBox", "0 0 100 100");
+    svg.style.cssText = "animation:spin 8s linear infinite;display:inline-block;";
+    const circle1 = document.createElementNS(ns, "circle");
+    circle1.setAttribute("cx","50"); circle1.setAttribute("cy","50");
+    circle1.setAttribute("r","45"); circle1.setAttribute("fill","none");
+    circle1.setAttribute("stroke","#fff"); circle1.setAttribute("stroke-width","3");
+    svg.appendChild(circle1);
+    const circle2 = document.createElementNS(ns, "circle");
+    circle2.setAttribute("cx","50"); circle2.setAttribute("cy","50");
+    circle2.setAttribute("r","8"); circle2.setAttribute("fill","#fff");
+    svg.appendChild(circle2);
+    for (let i = 0; i < 24; i++) {
+      const a = (i / 24) * Math.PI * 2;
+      const x1 = 50 + 10 * Math.cos(a), y1 = 50 + 10 * Math.sin(a);
+      const x2 = 50 + 42 * Math.cos(a), y2 = 50 + 42 * Math.sin(a);
+      const line = document.createElementNS(ns, "line");
+      line.setAttribute("x1", x1); line.setAttribute("y1", y1);
+      line.setAttribute("x2", x2); line.setAttribute("y2", y2);
+      line.setAttribute("stroke","#fff"); line.setAttribute("stroke-width","1.5");
+      svg.appendChild(line);
+    }
+    el.appendChild(svg);
+  }
+  ["welcome","onboard","auth","verify","candidates","confirm","receipt"].forEach(id => drawChakra("chakra-"+id, 42));
+
+  // ===================== STATE =====================
+  const state = {
+    phase: "welcome",
+    firstTime: null,
+    mode: null,
+    style: null,
+    authMethod: "fingerprint",
+    fpState: "idle",
+    otpSent: false,
+    otpCountdown: null,
+    selectedCandidate: null,
+    log: [],
+  };
+
+  const CANDIDATES = [
+    { id: 1, name: "Arjun Krishnamurthy", party: "Democratic Progressive Party", symbol: "🌅", number: "01" },
+    { id: 2, name: "Meenakshi Sundaram", party: "People's Unity Front", symbol: "🌿", number: "02" },
+    { id: 3, name: "Rajasekar Murugan", party: "Tamil Welfare Alliance", symbol: "⭐", number: "03" },
+    { id: 4, name: "Priya Venkatesh", party: "National Development Party", symbol: "🏛️", number: "04" },
+    { id: 5, name: "NOTA", party: "None of the Above", symbol: "✕", number: "99" },
+  ];
+
+  // ===================== HELPERS =====================
+  function goPhase(p) {
+    document.querySelectorAll('[id^="phase-"]').forEach(el => el.classList.add("hidden"));
+    document.getElementById("phase-" + p).classList.remove("hidden");
+    window.scrollTo(0, 0);
+    state.phase = p;
+  }
+
+  function addLog(msg) {
+    const t = new Date().toLocaleTimeString();
+    state.log.push({ time: t, msg });
+    refreshLogs();
+  }
+
+  function refreshLogs() {
+    const authLog = document.getElementById("auth-log");
+    const receiptLog = document.getElementById("receipt-log");
+    const castingLog = document.getElementById("casting-log");
+    const lines = state.log.map(l => `<div class="log-line">[${l.time}] ${l.msg}</div>`).join("");
+    if (authLog) { authLog.innerHTML = lines; authLog.scrollTop = authLog.scrollHeight; }
+    if (receiptLog) { receiptLog.innerHTML = lines; receiptLog.scrollTop = receiptLog.scrollHeight; }
+    if (castingLog) {
+      const last3 = state.log.slice(-3).map(l => `<div class="pulse-text">${l.msg}</div>`).join("");
+      castingLog.innerHTML = last3;
+    }
+  }
+
+  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  // ===================== ONBOARD =====================
+  function setProfile(key, val, el, group) {
+    state[key] = val;
+    document.querySelectorAll(`[id^="${group}-"]`).forEach(e => e.classList.remove("active"));
+    el.classList.add("active");
+    checkOnboardReady();
+    if (key === "firstTime" && val === true) {
+      document.getElementById("ob-first-msg").classList.remove("hidden");
+    } else if (key === "firstTime") {
+      document.getElementById("ob-first-msg").classList.add("hidden");
+    }
+  }
+
+  function checkOnboardReady() {
+    if (state.firstTime !== null && state.mode && state.style) {
+      document.getElementById("ob-confirm-btn").classList.remove("hidden");
+    }
+  }
+
+  function startAuth() {
+    addLog("Session started");
+    goPhase("auth");
+    if (state.mode === "explanation") {
+      document.getElementById("auth-exp-box").classList.remove("hidden");
+    }
+    document.getElementById("auth-log-card").classList.remove("hidden");
+  }
+
+  // ===================== AUTH TABS =====================
+  function switchAuth(method) {
+    state.authMethod = method;
+    ["fingerprint","otp","face"].forEach(m => {
+      document.getElementById("tab-" + (m === "fingerprint" ? "fp" : m === "otp" ? "otp" : "face")).classList.toggle("active", m === method);
+      const panel = m === "fingerprint" ? "auth-fp-panel" : m === "otp" ? "auth-otp-panel" : "auth-face-panel";
+      document.getElementById(panel).classList.toggle("hidden", m !== method);
+    });
+  }
+
+  // ===================== FINGERPRINT =====================
+  async function scanFingerprint() {
+    if (state.fpState === "scanning") return;
+    state.fpState = "scanning";
+    document.getElementById("fp-scan-btn").classList.add("hidden");
+    document.getElementById("fp-fail-msg").classList.add("hidden");
+    document.getElementById("fp-progress-wrap").classList.remove("hidden");
+    document.getElementById("fp-wrap").className = "fp-wrap scanning";
+    document.getElementById("fp-label").textContent = "SCANNING...";
+    addLog("Fingerprint scanner activated");
+
+    const arcs = ["fp-arc1","fp-arc2","fp-arc3","fp-arc4","fp-arc5","fp-arc6","fp-arc7"];
+    arcs.forEach(a => document.getElementById(a).setAttribute("stroke","#000080"));
+
+    let prog = 0;
+    const interval = setInterval(() => {
+      prog += 2;
+      document.getElementById("fp-progress").style.width = prog + "%";
+      const activeArcs = Math.floor((prog / 100) * arcs.length);
+      arcs.forEach((a, i) => {
+        document.getElementById(a).style.opacity = i < activeArcs ? "1" : "0.2";
+      });
+      if (prog >= 100) clearInterval(interval);
+    }, 40);
+
+    await sleep(2200);
+    const success = Math.random() > 0.25;
+    document.getElementById("fp-progress-wrap").classList.add("hidden");
+
+    if (success) {
+      state.fpState = "success";
+      document.getElementById("fp-wrap").className = "fp-wrap success";
+      document.getElementById("fp-label").textContent = "MATCHED ✓";
+      arcs.forEach(a => document.getElementById(a).setAttribute("stroke","#16a34a"));
+      document.getElementById("fp-status-text").setAttribute("fill","#16a34a");
+      document.getElementById("fp-status-text").textContent = "✓";
+      addLog("✅ Biometric match confirmed");
+      await sleep(1200);
+      goPhase("verify");
+      if (state.mode === "explanation") document.getElementById("verify-exp-box").classList.remove("hidden");
+    } else {
+      state.fpState = "fail";
+      document.getElementById("fp-wrap").className = "fp-wrap fail";
+      document.getElementById("fp-label").textContent = "SCAN FAILED";
+      arcs.forEach(a => document.getElementById(a).setAttribute("stroke","#dc2626"));
+      document.getElementById("fp-status-text").setAttribute("fill","#dc2626");
+      document.getElementById("fp-status-text").textContent = "✗";
+      document.getElementById("fp-fail-msg").classList.remove("hidden");
+      addLog("❌ Fingerprint mismatch");
+    }
+  }
+
+  // ===================== OTP =====================
+  function sendOTP() {
+    state.otpSent = true;
+    document.getElementById("otp-send-wrap").classList.add("hidden");
+    document.getElementById("otp-entry-wrap").classList.remove("hidden");
+    addLog("OTP dispatched to registered mobile ***7842");
+    let cd = 60;
+    document.getElementById("otp-countdown").textContent = "(expires in " + cd + "s)";
+    const t = setInterval(() => {
+      cd--;
+      if (cd <= 0) { clearInterval(t); document.getElementById("otp-countdown").textContent = "(expired)"; }
+      else document.getElementById("otp-countdown").textContent = "(expires in " + cd + "s)";
+    }, 1000);
+    document.getElementById("otp0").focus();
+  }
+
+  function otpInput(i) {
+    const val = document.getElementById("otp" + i).value.replace(/\D/g, "");
+    document.getElementById("otp" + i).value = val;
+    if (val && i < 5) document.getElementById("otp" + (i + 1)).focus();
+  }
+
+  function otpKey(e, i) {
+    if (e.key === "Backspace" && !document.getElementById("otp" + i).value && i > 0) {
+      document.getElementById("otp" + (i - 1)).focus();
+    }
+  }
+
+  async function verifyOTP() {
+    const code = [0,1,2,3,4,5].map(i => document.getElementById("otp"+i).value).join("");
+    if (code.length === 6) {
+      addLog("✅ OTP verified successfully");
+      await sleep(600);
+      goPhase("verify");
+      if (state.mode === "explanation") document.getElementById("verify-exp-box").classList.remove("hidden");
+    } else {
+      addLog("❌ Invalid OTP entered");
+    }
+  }
+
+  // ===================== FACE =====================
+  async function scanFace() {
+    addLog("Face scan initiated");
+    await sleep(1500);
+    addLog("✅ Face verified");
+    goPhase("verify");
+    if (state.mode === "explanation") document.getElementById("verify-exp-box").classList.remove("hidden");
+  }
+
+  // ===================== CANDIDATES =====================
+  function renderCandidates() {
+    const list = document.getElementById("candidates-list");
+    if (state.mode === "explanation") document.getElementById("cand-exp-box").classList.remove("hidden");
+    list.innerHTML = CANDIDATES.map(c => `
+      <div class="candidate-card ${state.selectedCandidate?.id === c.id ? 'selected' : ''}" onclick="selectCandidate(${c.id})">
+        <div class="cand-symbol">${c.symbol}</div>
+        <div class="cand-info">
+          <div class="cand-name">${c.name}</div>
+          <div class="cand-party">${c.party}</div>
+        </div>
+        <div class="cand-num-wrap">
+          <div class="cand-num-label">No.</div>
+          <div class="cand-num">${c.number}</div>
+        </div>
+        ${state.selectedCandidate?.id === c.id ? '<div style="font-size:20px;color:#000080">✓</div>' : ''}
+      </div>
+    `).join("");
+  }
+
+  function selectCandidate(id) {
+    state.selectedCandidate = CANDIDATES.find(c => c.id === id);
+    addLog(`Candidate selected: ${state.selectedCandidate.name}`);
+    renderCandidates();
+    const btn = document.getElementById("cand-confirm-btn");
+    btn.classList.remove("hidden");
+    btn.textContent = `✅ Confirm Selection: ${state.selectedCandidate.name} →`;
+  }
+
+  function confirmCandidate() {
+    if (!state.selectedCandidate) return;
+    document.getElementById("confirm-symbol").textContent = state.selectedCandidate.symbol;
+    document.getElementById("confirm-name").textContent = state.selectedCandidate.name;
+    document.getElementById("confirm-party").textContent = state.selectedCandidate.party;
+    document.getElementById("confirm-number").textContent = "Candidate No. " + state.selectedCandidate.number;
+    goPhase("confirm");
+  }
+
+  // ===================== CAST VOTE =====================
+  async function castVote() {
+    goPhase("casting");
+    addLog("🔐 Encrypting vote...");
+    refreshLogs();
+    await sleep(900);
+    addLog("📡 Transmitting to secure server...");
+    refreshLogs();
+    await sleep(800);
+    addLog("🔒 Vote locked permanently");
+    refreshLogs();
+    await sleep(600);
+    const rid = "TN" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2,6).toUpperCase();
+    addLog(`✅ Receipt generated: ${rid}`);
+    await sleep(500);
+    document.getElementById("receipt-id-text").textContent = rid;
+    refreshLogs();
+    goPhase("receipt");
+  }
+
+  // ===================== RESET =====================
+  function resetAll() {
+    state.firstTime = null; state.mode = null; state.style = null;
+    state.authMethod = "fingerprint"; state.fpState = "idle";
+    state.otpSent = false; state.selectedCandidate = null; state.log = [];
+    // Reset FP
+    document.getElementById("fp-wrap").className = "fp-wrap";
+    document.getElementById("fp-label").textContent = "TAP TO SCAN";
+    document.getElementById("fp-scan-btn").classList.remove("hidden");
+    document.getElementById("fp-fail-msg").classList.add("hidden");
+    document.getElementById("fp-progress-wrap").classList.add("hidden");
+    document.getElementById("fp-progress").style.width = "0%";
+    ["fp-arc1","fp-arc2","fp-arc3","fp-arc4","fp-arc5","fp-arc6","fp-arc7"].forEach(a => {
+      document.getElementById(a).setAttribute("stroke","#6b7280");
+      document.getElementById(a).style.opacity = "1";
+    });
+    document.getElementById("fp-status-text").textContent = "";
+    // Reset OTP
+    document.getElementById("otp-send-wrap").classList.remove("hidden");
+    document.getElementById("otp-entry-wrap").classList.add("hidden");
+    [0,1,2,3,4,5].forEach(i => document.getElementById("otp"+i).value = "");
+    // Reset onboard buttons
+    document.querySelectorAll(".option-btn").forEach(e => e.classList.remove("active"));
+    document.getElementById("ob-confirm-btn").classList.add("hidden");
+    document.getElementById("ob-first-msg").classList.add("hidden");
+    // Reset panels
+    switchAuth("fingerprint");
+    goPhase("welcome");
+  }
+
+  // ===================== PHASE HOOKS =====================
+  // Re-render candidates when entering that phase
+  const origGoPhase = goPhase;
+  window.goPhase = function(p) {
+    origGoPhase(p);
+    if (p === "candidates") renderCandidates();
+  };
+
+  // Init
+  goPhase("welcome");
+</script>
+</body>
+</html>
